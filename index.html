@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Smart Wheelchair Controller</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="header">
+      <div>
+        <h1>Smart Wheelchair</h1>
+        <p>Late G. N. Sapkal College of Engineering • B.E. E&amp;TC</p>
+      </div>
+      <div class="conn-pill">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusLabel">DISCONNECTED</span>
+      </div>
+    </header>
+
+    <!-- BLE + Voice Action Bar -->
+    <div class="top-actions">
+      <button id="btnConnect" class="btn btn-dark">
+        <span id="btnConnectText">⚡ Connect Bluetooth</span>
+      </button>
+      <button id="btnToggleVoice" class="btn btn-light">
+        <span id="btnVoiceText">🎙️ Start Voice</span>
+      </button>
+    </div>
+
+    <!-- Minimal Compact Voice Bar -->
+    <section class="card voice-compact">
+      <div class="voice-top">
+        <span class="tag" id="listeningTag">MIC IDLE</span>
+        <label class="wake-toggle">
+          <input type="checkbox" id="chkWakeWord">
+          <span>Wake Word ("Chair")</span>
+        </label>
+        <label class="wake-toggle">
+          <input type="checkbox" id="chkContinuous" checked>
+          <span>Always Listen</span>
+        </label>
+      </div>
+      <div class="voice-line">
+        <span id="liveTranscript" class="transcript">Tap "Start Voice" and speak...</span>
+        <span id="lastCommandToken" class="token">NONE</span>
+      </div>
+    </section>
+
+    <!-- Small Live Status Display -->
+    <section class="display-panel">
+      <div class="disp-cell">
+        <span class="disp-lbl">MOTION</span>
+        <b class="disp-val" id="dispMode">STOPPED</b>
+      </div>
+      <div class="disp-cell" id="dispUsCell">
+        <span class="disp-lbl">OBSTACLE (≤50cm)</span>
+        <b class="disp-val" id="dispDist">-- cm</b>
+      </div>
+      <div class="disp-cell" id="dispLgtCell">
+        <span class="disp-lbl">LIGHTS</span>
+        <b class="disp-val" id="dispLights">W:OFF | R:ON</b>
+      </div>
+      <div class="disp-cell" id="dispSafeCell">
+        <span class="disp-lbl">SAFETY / SOS</span>
+        <b class="disp-val" id="dispSafe">OK</b>
+      </div>
+    </section>
+
+    <!-- Main Control Deck (Hold-to-Move D-Pad + Center Honk) -->
+    <section class="card control-deck">
+      <div class="deck-hdr">
+        <h2>Manual Controls (Hold to Move)</h2>
+        <span class="tag">F:57/55% • R:57/50% • T:50%</span>
+      </div>
+
+      <div class="dpad-grid">
+        <div class="spacer"></div>
+        <button class="dpad-btn" data-hold="CMD:FWD_HOLD">
+          <span class="arrow">▲</span>
+          <span>FORWARD</span>
+        </button>
+        <div class="spacer"></div>
+
+        <button class="dpad-btn" data-hold="CMD:LFT_HOLD">
+          <span class="arrow">◀</span>
+          <span>LEFT</span>
+        </button>
+        <button class="dpad-btn honk-btn" id="btnHonk">
+          <span class="arrow">📢</span>
+          <span>HONK</span>
+        </button>
+        <button class="dpad-btn" data-hold="CMD:RGT_HOLD">
+          <span class="arrow">▶</span>
+          <span>RIGHT</span>
+        </button>
+
+        <div class="spacer"></div>
+        <button class="dpad-btn" data-hold="CMD:REV_HOLD">
+          <span class="arrow">▼</span>
+          <span>BACK</span>
+        </button>
+        <div class="spacer"></div>
+      </div>
+
+      <!-- Quick Utility Row -->
+      <div class="util-row">
+        <button class="btn btn-light" id="btnUTurn">🔄 Turn Around (2s)</button>
+        <button class="btn btn-light" id="btnToggleLights">💡 Lights</button>
+        <button class="btn btn-stop-sm" id="btnStop">■ STOP</button>
+      </div>
+
+      <!-- Red SOS Button -->
+      <button class="btn-sos" id="btnSOS">
+        <span>🚨 SOS EMERGENCY SIREN &amp; STROBE</span>
+      </button>
+    </section>
+
+    <!-- Compact Event Log -->
+    <section class="card log-card">
+      <div class="deck-hdr">
+        <h2>BLE Log</h2>
+        <button class="btn-clear" id="btnClearLog">Clear</button>
+      </div>
+      <div class="terminal" id="logContainer">
+        <div class="log-line">[SYS] Ready. Connect to Wheelchair-ESP32 via Bluetooth.</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Pranjal Sapkal • Purva Kothawade • Premal Bachhav</span>
+      <span>Guide: Prof. S. K. Khaire</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
